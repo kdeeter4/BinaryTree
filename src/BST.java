@@ -47,34 +47,77 @@ public class BST {
      * @return true if val is in the tree, false otherwise
      */
     public boolean search(int val) {
-        // TODO: Complete the search function
-        return false;
+        return searchHelper(val, this.root);
+    }
+
+    public boolean searchHelper(int val, BSTNode node) {
+        if (node == null) {
+            return false;
+        }
+        int currVal = node.getVal();
+        if (currVal == val) {
+            return true;
+        }
+        if (val < currVal) {
+            return searchHelper(val, node.getLeft());
+        } else {
+            return searchHelper(val, node.getRight());
+        }
     }
 
     /**
      * @return ArrayList of BSTNodes in inorder
      */
     public ArrayList<BSTNode> getInorder() {
-        // TODO: Complete inorder traversal
-        return null;
+        ArrayList<BSTNode> array = new ArrayList<>();
+        inorderHelper(array, this.root);
+        return array;
+    }
+    public void inorderHelper(ArrayList<BSTNode> arr, BSTNode node) {
+        if (node == null) {
+            return;
+        }
+
+        inorderHelper(arr, node.getLeft());
+        arr.add(node);
+        inorderHelper(arr, node.getRight());
     }
 
     /**
      * @return ArrayList of BSTNodes in preorder
      */
     public ArrayList<BSTNode> getPreorder() {
-        // TODO: Complete preorder traversal
-        return null;
+        ArrayList<BSTNode> array = new ArrayList<>();
+        preorderHelper(array, this.root);
+        return array;
+    }
+    public void preorderHelper(ArrayList<BSTNode> arr, BSTNode node) {
+        if (node == null) {
+            return;
+        }
+
+        arr.add(node);
+        preorderHelper(arr, node.getLeft());
+        preorderHelper(arr, node.getRight());
     }
 
     /**
      * @return ArrayList of BSTNodes in postorder
      */
     public ArrayList<BSTNode> getPostorder() {
-        // TODO: Complete postorder traversal
-        return null;
+        ArrayList<BSTNode> array = new ArrayList<>();
+        postorderHelper(array, this.root);
+        return array;
     }
+    public void postorderHelper(ArrayList<BSTNode> arr, BSTNode node) {
+        if (node == null) {
+            return;
+        }
 
+        postorderHelper(arr, node.getLeft());
+        postorderHelper(arr, node.getRight());
+        arr.add(node);
+    }
     /**
      * Inserts the given integer value to the tree
      * if it does not already exist. Modifies the
@@ -82,7 +125,24 @@ public class BST {
      * @param val The value ot insert
      */
     public void insert(int val) {
-        // TODO: Complete insert
+        insertHelper(val, this.root);
+    }
+    public void insertHelper(int val, BSTNode node) {
+        if (val == node.getVal()) {
+            return;
+        }
+        if (node.getVal() > val && node.getLeft() == null) {
+            node.setLeft(new BSTNode(val));
+        } else if (node.getVal() < val && node.getRight() == null) {
+            node.setRight(new BSTNode(val));
+        }
+
+        if (node.getVal() > val) {
+            insertHelper(val, node.getLeft());
+        }
+        if (node.getVal() < val) {
+            insertHelper(val, node.getRight());
+        }
     }
 
     /**
@@ -93,6 +153,16 @@ public class BST {
     public boolean isValidBST() {
         // TODO: Optional Challenge!
         return false;
+    }
+    public boolean validHelper(BSTNode node) {
+        int currVal = node.getVal();
+        if (node.getLeft().getVal() < currVal)
+    }
+    public int findMax(int max, BSTNode node) {
+        if (node == null) {
+            return max;
+        }
+        return Integer.max(findMax(m))                                                                          // Continue
     }
 
     public static void main(String[] args) {
