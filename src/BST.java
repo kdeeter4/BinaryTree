@@ -150,20 +150,20 @@ public class BST {
      * a valid BST.
      * @return true if valid false otherwise
      */
-    public boolean isValidBST() {
-        // TODO: Optional Challenge!
-        return false;
-    }
-    public boolean validHelper(BSTNode node) {
-        int currVal = node.getVal();
-        if (node.getLeft().getVal() < currVal)
-    }
-    public int findMax(int max, BSTNode node) {
-        if (node == null) {
-            return max;
-        }
-        return Integer.max(findMax(m))                                                                          // Continue
-    }
+//    public boolean isValidBST() {
+//        // TODO: Optional Challenge!
+//        return false;
+//    }
+//    public boolean validHelper(BSTNode node) {
+//        int currVal = node.getVal();
+//        if (node.getLeft().getVal() < currVal)
+//    }
+//    public int findMax(int max, BSTNode node) {
+//        if (node == null) {
+//            return max;
+//        }
+//        return Integer.max(findMax(m))                                                                          // Continue
+//    }
 
     public static void main(String[] args) {
         // Tree to help you test your code
